@@ -1,5 +1,18 @@
 # research-visual-analytics
 
+<!-- techdou-show:begin -->
+
+![Research Visual Analytics — 让研究面板里的每次联动都有依据](.github/readme/techdou-show.webp)
+
+从研究问题出发设计或审查可视分析面板，核对图表如何表达数据、各视图如何联动，以及比较是否成立。
+
+**可以这样问**
+
+> 帮我看看这个模型诊断面板，点选样本后各图能不能对上，分组指标能不能直接比较。
+
+<!-- techdou-show:end -->
+
+
 科研可视分析工作区设计 / 审查 skill：任务到视图的架构（task-to-view）、编码正确性、多视图语义与联动契约、统计与不确定性完整性、可复现交互，以及研究面板的工程实现评审。
 
 工作流基于成熟可视化研究方法链：Research question → Task → Data abstraction → Encoding → View → Interaction → Evidence → Evaluation。定位是**正确性与证据审查**——integrity gate 拦截误导性编码、无效跨视图身份映射、未声明的分母变更、过期计算冒充实时、编造证据与无支撑因果 claim；常规合格的传统视图可以过审，novelty 不是硬性要求。

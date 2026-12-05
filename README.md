@@ -2,6 +2,19 @@
 
 [English](README.md) | [中文](README.zh-CN.md)
 
+<!-- techdou-show:begin -->
+
+![Research Visual Analytics README cover](.github/readme/techdou-show.webp)
+
+Design or audit a visual analytics dashboard around a research question, checking how charts represent data, how views interact, and which comparisons are valid.
+
+**Try asking**
+
+> Review this model diagnostics dashboard and check whether selecting a sample picks out the same record across charts and whether group metrics can be compared directly.
+
+<!-- techdou-show:end -->
+
+
 An Agent Skill for **designing and auditing scientific visual-analysis workspaces**: task-to-view architecture, encoding correctness, multi-view semantics and coordination contracts, statistical and uncertainty integrity, reproducible interaction, and engineering review of research panels.
 
 The workflow follows the established visualization research chain: Research question → Task → Data abstraction → Encoding → View → Interaction → Evidence → Evaluation. The skill's job is **correctness and evidence review** — integrity gates block misleading encodings, invalid cross-view identity mappings, undisclosed denominator changes, stale computation shown as current, fabricated evidence, and unsupported causal claims. A coherent conventional view passes; novelty is not a requirement.
