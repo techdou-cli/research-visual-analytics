@@ -1,69 +1,71 @@
 # research-visual-analytics
 
-[English](README.md) | [中文](README.zh-CN.md)
-
 <!-- techdou-show:begin -->
 
-![Research Visual Analytics README cover](.github/readme/techdou-show.webp)
+[English](README.en.md)
 
-Design or audit a visual analytics dashboard around a research question, checking how charts represent data, how views interact, and which comparisons are valid.
-
-**Try asking**
-
-> Review this model diagnostics dashboard and check whether selecting a sample picks out the same record across charts and whether group metrics can be compared directly.
+![Research Visual Analytics 项目配图](.github/readme/techdou-show.webp)
 
 <!-- techdou-show:end -->
 
+按研究问题设计和审查科研可视分析工作区，把分析任务落到数据、编码、视图和交互上。用它检查多视图联动、模型诊断和人工干预的结果能否追溯到证据。
 
-An Agent Skill for **designing and auditing scientific visual-analysis workspaces**: task-to-view architecture, encoding correctness, multi-view semantics and coordination contracts, statistical and uncertainty integrity, reproducible interaction, and engineering review of research panels.
+从研究问题出发，依次核对任务、数据抽象、编码、视图、交互、证据与评估。重点检查跨视图是否对应同一样本、分母和缺失数据是否交代清楚、计算结果是否过期，以及因果表述是否有依据。常规视图只要支持研究问题，就可以通过审查。
 
-The workflow follows the established visualization research chain: Research question → Task → Data abstraction → Encoding → View → Interaction → Evidence → Evaluation. The skill's job is **correctness and evidence review** — integrity gates block misleading encodings, invalid cross-view identity mappings, undisclosed denominator changes, stale computation shown as current, fabricated evidence, and unsupported causal claims. A coherent conventional view passes; novelty is not a requirement.
+## 触发场景
 
-## When it triggers
+- 设计或审查多面板、联动视图和模型诊断工作区。
+- 检查自定义编码能表达什么、怎么读、哪些对比成立。
+- 设计或调试联动，明确样本映射、操作、不变量和状态测试。
+- 核对统计总体、分母、缺失项及不确定性的呈现。
+- 检查人员干预或模型调整的权限、计算过程和结果来源。
+- 审查共享状态、派生视图和代码可测试性。
 
-- Design / audit a research visual-analysis workspace (panels, coordinated views, model diagnostics)
-- Audit custom visual encodings (expressiveness, decoding, valid comparisons)
-- Design or debug linked views (explicit mappings, operators, invariants, state tests)
-- Review statistics / uncertainty (population, denominator, missingness exposure)
-- Human-in-the-loop / model steering (action authority, real computation, provenance)
-- Implement / refactor (shared state, derived views, testable code)
+加载 [SKILL.md](SKILL.md) 后，可直接交给 Agent 一项具体任务。
 
-The SKILL.md description carries Chinese and English trigger keywords (科研可视分析 / 研究 Panel) for automatic agent routing.
-
-## Layout
+## 目录结构
 
 ```
-SKILL.md                  # Entry: task routing table + workflow + integrity gates
-references/               # Task-scoped docs (incl. 12 classic-paper mapping in academic-foundations)
-assets/                   # Project brief / review checklist / coordination-contract templates
-scripts/                  # See below
-agents/openai.yaml        # Agent-platform metadata
+SKILL.md                  # 入口：任务路由表 + 工作流 + integrity gates
+references/               # 按任务加载的方法论文档（含 12 篇经典文献映射 academic-foundations）
+assets/                   # 项目简报 / 审查清单 / 联动契约模板
+scripts/                  # 见下
+agents/openai.yaml        # agent 平台元信息
 ```
 
-## Scripts
+## 脚本
 
-Python 3, no third-party deps (`validate_skill.py` needs PyYAML):
+脚本使用 Python 3。运行结构校验脚本 `validate_skill.py` 时还需要 PyYAML。
 
 ```bash
-python scripts/scaffold_brief.py --help            # Copy the project-brief template
-python scripts/audit_design_brief.py --help        # Keyword-coverage hints (not a quality score)
-python scripts/check_coordination.py <contract>    # Coordination-contract structural lint
-python scripts/validate_skill.py <skill_dir>       # Structural skill validation
-python scripts/package_skill.py --help             # Export packaging
+python scripts/scaffold_brief.py --help            # 拷贝项目简报模板
+python scripts/audit_design_brief.py --help        # 简报关键词覆盖度提示（非质量评分）
+python scripts/check_coordination.py <contract>    # 联动契约结构 lint（不做语义验证）
+python scripts/validate_skill.py <skill_dir>       # skill 结构校验
+python scripts/package_skill.py --help             # 打包导出
 ```
 
-## Install
+## 安装
 
 ```bash
-git clone https://github.com/techdou/research-visual-analytics.git ~/.agents/skills/research-visual-analytics
+git clone https://github.com/techdou-cli/research-visual-analytics.git ~/.agents/skills/research-visual-analytics
 ```
 
-Or unzip a release into `~/.agents/skills/`. Restart your agent session to activate.
+也可将发布的 ZIP 解压到 `~/.agents/skills/`。安装后重启 Agent 会话。
 
-## Companion skill
+## 配套技能
 
-Pairs with [visualization-innovation](https://github.com/techdou/visualization-innovation): this skill owns correctness and evidence review, the companion owns innovative mechanism design. Both share the coordination-contract template and also work standalone.
+与 [visualization-innovation](https://github.com/techdou-cli/visualization-innovation) 配合时，本技能负责分析正确性与证据审查，对方负责提出新机制。两者可独立使用，也可用同一套联动契约交接。
 
-## License
+## 文档与模板
 
-MIT
+- [工作流与审查要求](SKILL.md)
+- [研究文献与设计依据](references/academic-foundations.md)
+- [分析任务与视图映射](references/task-to-view-matrix.md)
+- [项目简报模板](assets/project-brief-template.md)
+- [审查清单](assets/review-checklist.md)
+- [联动契约模板](assets/coordination-contract-template.json)
+
+## 许可证
+
+[MIT](LICENSE.txt)。
